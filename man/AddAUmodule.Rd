@@ -8,15 +8,15 @@ AddAUmodule(
   object,
   genelist,
   name = "AUCell",
-  assay = "SCT",
+  assay = NULL,
   layer = "data",
-  nCores = 4,
+  rankings_slot = NULL,
+  compute_rankings_if_missing = TRUE,
   plotStats = FALSE,
+  nCores = NULL,
   aucMaxRank = NULL,
   aucMaxRankFrac = 0.05,
   minGenes = 1,
-  rankings_slot = "AUCell_rankings_SCT",
-  compute_rankings_if_missing = TRUE,
   verbose = TRUE
 )
 }
@@ -27,23 +27,25 @@ AddAUmodule(
 
 \item{name}{Prefix/name for metadata columns.}
 
-\item{assay}{Assay used for rankings. Default is \code{"SCT"}.}
+\item{assay}{Assay used for rankings. If NULL, uses SCT if present, otherwise the default assay.}
 
 \item{layer}{Layer used for rankings. Default is \code{"data"}.}
 
-\item{nCores}{Number of cores to use if rankings need to be built.}
+\item{rankings_slot}{Name of the \code{object@misc} slot containing AUCell rankings.
+If NULL, generated automatically from assay and layer.}
 
-\item{plotStats}{Logical. Passed to \code{AUCell::AUCell_buildRankings()} if needed.}
+\item{compute_rankings_if_missing}{Logical. Whether to compute rankings if missing.}
+
+\item{plotStats}{Logical. Passed to \code{AUCell::AUCell_buildRankings()} if rankings
+need to be generated.}
+
+\item{nCores}{Deprecated/ignored. Kept only for backward compatibility.}
 
 \item{aucMaxRank}{Maximum rank used by \code{AUCell::AUCell_calcAUC()}.}
 
-\item{aucMaxRankFrac}{Fraction of genes to use for \code{aucMaxRank} if \code{aucMaxRank} is \code{NULL}.}
+\item{aucMaxRankFrac}{Fraction of genes to use for \code{aucMaxRank} if \code{aucMaxRank} is NULL.}
 
 \item{minGenes}{Minimum number of detected genes required for a gene set.}
-
-\item{rankings_slot}{Name of the \code{object@misc} slot containing AUCell rankings.}
-
-\item{compute_rankings_if_missing}{Logical. Whether to compute rankings if missing.}
 
 \item{verbose}{Logical. Whether to print progress messages.}
 }
@@ -51,7 +53,11 @@ AddAUmodule(
 A Seurat object with AUCell scores added to metadata.
 }
 \description{
-Calculates AUCell AUC scores for one or more gene sets and adds them to
+Calculates AUCell AUC scores for one or more gene sets and adds the scores to
 \code{object@meta.data}. If AUCell rankings are already stored in \code{object@misc},
 they are reused. Otherwise, the function can compute them automatically.
+}
+\details{
+This function works with SCT or RNA assays. Use the same assay/layer that was
+used for \code{RunAUcellRankings()}.
 }

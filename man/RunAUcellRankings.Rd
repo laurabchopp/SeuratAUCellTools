@@ -6,29 +6,32 @@
 \usage{
 RunAUcellRankings(
   object,
-  assay = "SCT",
+  assay = NULL,
   layer = "data",
-  nCores = 4,
-  plotStats = TRUE,
-  slot_name = "AUCell_rankings_SCT",
+  slot_name = NULL,
   overwrite = FALSE,
+  plotStats = TRUE,
+  nCores = NULL,
   verbose = TRUE
 )
 }
 \arguments{
 \item{object}{A Seurat object.}
 
-\item{assay}{Assay to use. Default is \code{"SCT"}.}
+\item{assay}{Assay to use. If NULL, uses SCT if present, otherwise the default assay.
+Can also be a character vector, e.g. \code{c("SCT", "RNA")}, to precompute rankings
+for multiple assays.}
 
 \item{layer}{Layer to use. Default is \code{"data"}.}
 
-\item{nCores}{Number of cores to use for AUCell.}
+\item{slot_name}{Name of the \code{object@misc} slot used to store rankings. If NULL,
+a name is generated automatically from assay and layer.}
+
+\item{overwrite}{Logical. Whether to overwrite existing rankings.}
 
 \item{plotStats}{Logical. Passed to \code{AUCell::AUCell_buildRankings()}.}
 
-\item{slot_name}{Name of the \code{object@misc} slot used to store rankings.}
-
-\item{overwrite}{Logical. Whether to overwrite existing rankings.}
+\item{nCores}{Deprecated/ignored. Kept only for backward compatibility.}
 
 \item{verbose}{Logical. Whether to print progress messages.}
 }
@@ -40,4 +43,17 @@ Builds AUCell gene-expression rankings from a Seurat assay/layer and stores
 them in \code{object@misc}. This function supports Seurat v5 split layers by
 building rankings separately for each matching layer instead of requiring
 \code{JoinLayers()}.
+}
+\details{
+This function can be used with either SCT or RNA assays, for example:
+
+\code{RunAUcellRankings(object, assay = "SCT", layer = "data")}
+
+or
+
+\code{RunAUcellRankings(object, assay = "RNA", layer = "data")}
+
+or
+
+\code{RunAUcellRankings(object, assay = "RNA", layer = "counts")}.
 }

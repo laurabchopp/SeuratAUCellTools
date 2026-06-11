@@ -4,7 +4,7 @@
 \alias{.ResolveSeuratLayers}
 \title{Resolve Seurat assay layers}
 \usage{
-.ResolveSeuratLayers(object, assay = "SCT", layer = "data")
+.ResolveSeuratLayers(object, assay, layer = "data")
 }
 \arguments{
 \item{object}{A Seurat object.}

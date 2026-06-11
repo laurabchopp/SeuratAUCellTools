@@ -4,7 +4,7 @@
 \alias{.GetSeuratLayerMatrix}
 \title{Extract a Seurat layer matrix}
 \usage{
-.GetSeuratLayerMatrix(object, assay = "SCT", layer)
+.GetSeuratLayerMatrix(object, assay, layer)
 }
 \arguments{
 \item{object}{A Seurat object.}
