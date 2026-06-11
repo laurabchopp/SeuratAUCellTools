@@ -12,3 +12,5 @@ Imports:
     AUCell,
     Seurat,
     SeuratObject
+URL: https://github.com/laurabchopp/SeuratAUCellTools
+BugReports: https://github.com/laurabchopp/SeuratAUCellTools/issues
