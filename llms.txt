@@ -1,0 +1,17 @@
+What the package does (one paragraph).
+
+# Package index
+
+## All functions
+
+- [`AddAUmodule()`](AddAUmodule.md) : Add AUCell module scores to Seurat
+  metadata
+- [`RunAUcellRankings()`](RunAUcellRankings.md) : Run AUCell rankings on
+  a Seurat object
+
+# Articles
+
+### All vignettes
+
+- [SeuratAUCellTools: AUCell Module Scoring for Seurat
+  Objects](SeuratAUCellTools-options.md):

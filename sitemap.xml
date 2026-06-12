@@ -1,0 +1,17 @@
+<urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
+<url><loc>/404.html</loc></url>
+<url><loc>/LICENSE-text.html</loc></url>
+<url><loc>/LICENSE.html</loc></url>
+<url><loc>/articles/SeuratAUCellTools-options.html</loc></url>
+<url><loc>/articles/index.html</loc></url>
+<url><loc>/authors.html</loc></url>
+<url><loc>/index.html</loc></url>
+<url><loc>/reference/AddAUmodule.html</loc></url>
+<url><loc>/reference/RunAUcellRankings.html</loc></url>
+<url><loc>/reference/dot-GetSeuratLayerMatrix.html</loc></url>
+<url><loc>/reference/dot-MakeAUCellSlotName.html</loc></url>
+<url><loc>/reference/dot-ResolveAssay.html</loc></url>
+<url><loc>/reference/dot-ResolveSeuratLayers.html</loc></url>
+<url><loc>/reference/index.html</loc></url>
+</urlset>
+
