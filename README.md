@@ -24,3 +24,42 @@ library(SeuratAUCellTools)
 - `Seurat`
 - `SeuratObject`
 - `AUCell`
+
+
+## Example: AUCell scoring in Seurat
+
+```r
+
+object <- RunAUcellRankings(
+  object,
+  assay = "SCT",
+  layer = "data"
+)
+
+# Generate desired gene list
+# IFNg_signature <- c('GENE1', 'GENE2', ...)
+# IFNa_signature <- c('GENE1', 'GENE2', ...)
+
+IFNgenesets <- list(
+  IFNg = IFNg_signature,
+  IFNa = IFNa_signature
+)
+
+# To add module scores for multpile gene lists at a time. Will store them individually as meta data with prefix derived from name assigned.
+object <- AddAUmodule(
+  object,
+  genelist = IFNgenesets,
+  name = "AUCell_IFN",
+  assay = "SCT",
+  layer = "data"
+)
+
+# To add module scores for  single gene list
+object <- AddAUmodule(
+  object,
+  genelist = IFNg_signature,
+  name = "AUCell_IFNg",
+  assay = "SCT",
+  layer = "data"
+)
+```
