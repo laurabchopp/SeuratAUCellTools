@@ -1,5 +1,5 @@
 ## SeuratAUCellTools
-SeuratAUCellTools is a simple package to compute and store AUC rankings from AUCell (Aibar. et al. (2016) AUCell: Analysis of 'gene set' activity in single-cell RNA-seq data) on a Seurat object. It also includes a function to add an AUC calculated gene module score. 
+SeuratAUCellTools is a simple R package to compute and store AUC rankings from AUCell (Aibar. et al. (2016) AUCell: Analysis of 'gene set' activity in single-cell RNA-seq data) on a Seurat object. It also includes a function to add an AUC calculated gene module score. 
 
 ## Installation
 
