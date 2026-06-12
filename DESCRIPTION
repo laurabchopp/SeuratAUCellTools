@@ -14,3 +14,7 @@ Imports:
     SeuratObject
 URL: https://github.com/laurabchopp/SeuratAUCellTools
 BugReports: https://github.com/laurabchopp/SeuratAUCellTools/issues
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
